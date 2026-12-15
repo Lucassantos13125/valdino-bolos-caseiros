@@ -20,6 +20,7 @@ async function carregarProdutos() {
   try {
     const response = await fetch(API_URL);
     const produtos = await response.json();
+    console.log("PRODUTOS RECEBIDOS DA API:", produtos);
 
     atualizarCards(produtos);
 
