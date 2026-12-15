@@ -4,10 +4,17 @@
 
 const API_URL = "https://script.google.com/macros/s/AKfycbwZsYYhE2OFDYMjkTrrmRPo0iT6iPEkYj60P_VhEzWyMv55rujTGn0IxHFpuqbx5D1R/exec";
 
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("PRODUTOS.JS FOI EXECUTADO!");
+console.log("PRODUTOS.JS FOI CARREGADO!");
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("DOM CARREGADO!");
+    carregarProdutos();
+  });
+} else {
+  console.log("DOM JÁ ESTAVA CARREGADO!");
   carregarProdutos();
-});
+}
 
 async function carregarProdutos() {
   try {
