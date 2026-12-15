@@ -62,6 +62,7 @@ function atualizarCards(produtos) {
     const produtoAPI = produtos.find(
       p => normalizarNome(p.produto) === normalizarNome(nome)
     );
+    console.log("CARD:", nome, "| PRODUTO ENCONTRADO:", produtoAPI);
 
     if (!produtoAPI) return;
 
