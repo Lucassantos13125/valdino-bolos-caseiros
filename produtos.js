@@ -21,6 +21,20 @@ async function carregarProdutos() {
 }
 
 // ================================
+// 🔤 NORMALIZAR NOMES DOS PRODUTOS
+// ================================
+
+function normalizarNome(nome) {
+  return nome
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+
+// ================================
 // 🧠 ATUALIZAR CARDS NA TELA
 // ================================
 
