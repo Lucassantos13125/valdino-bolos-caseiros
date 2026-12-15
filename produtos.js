@@ -41,6 +41,11 @@ function normalizarNome(nome) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/\s+/g, " ");
 }
+console.log(
+  "TESTE DE NOMES:",
+  normalizarNome("Bolo de Fubá com Erva-Doce"),
+  normalizarNome("Bolo de fubá com erva doce")
+);
 
 
 // ================================
