@@ -51,7 +51,7 @@ function atualizarCards(produtos) {
     const nome = nomeEl.innerText.trim();
 
     const produtoAPI = produtos.find(
-      p => p.produto?.trim().toLowerCase() === nome.toLowerCase()
+      p => normalizarNome(p.produto) === normalizarNome(nome)
     );
 
     if (!produtoAPI) return;
