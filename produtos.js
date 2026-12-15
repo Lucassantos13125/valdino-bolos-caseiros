@@ -53,11 +53,13 @@ function atualizarCards(produtos) {
   cards.forEach(card => {
     const nomeEl = card.querySelector("h3");
     const precoEl = card.querySelector(".card-meta");
+    console.log("ELEMENTO DO PREÇO:", precoEl);
     const botao = card.querySelector(".btn-add");
 
     if (!nomeEl || !precoEl) return;
 
     const nome = nomeEl.innerText.trim();
+    console.log("NOME DO CARD:", nome);
 
     const produtoAPI = produtos.find(
       p => normalizarNome(p.produto) === normalizarNome(nome)
