@@ -515,3 +515,15 @@ html, body {
 .tema-home .hero-text h1 {
   color: rgb(255, 255, 255) ;
 }
+/* Esconde os produtos enquanto os preços são carregados */
+#produtos.precos-pendentes {
+  display: none;
+}
+
+/* Mensagem de carregamento dos preços */
+#status-precos {
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 16px;
+  color: #315b1c;
+}
