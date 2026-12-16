@@ -1,9 +1,12 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+
   <title>Meu Carrinho • Valdino Bolos Caseiros</title>
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -13,7 +16,7 @@
   <div class="container header-inner">
 
     <a href="index.html" class="brand">
-      <img src="images/logo.png" alt="logo Valdino" class="logo" />
+      <img src="images/logo.png" alt="Valdino Bolos Caseiros" class="logo" />
     </a>
 
     <nav class="nav" id="nav">
@@ -25,39 +28,97 @@
       🛒 <span id="cart-count">0</span>
     </a>
 
-    <button class="hamburger" id="hamburger" aria-label="menu">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">
       &#9776;
     </button>
 
   </div>
 </header>
 
-<main class="container">
+<main class="container pagina-carrinho">
+
+  <!-- APRESENTAÇÃO DO CARRINHO -->
+
+  <section class="carrinho-intro">
+
+    <div class="carrinho-intro-logo">
+      <img src="images/logo.png" alt="Logo Valdino Bolos Caseiros" />
+    </div>
+
+    <div class="carrinho-intro-texto">
+      <span class="marca-carrinho">VALDINO BOLOS CASEIROS</span>
+
+      <h1>Seu carrinho</h1>
+
+      <p>
+        Confira seus produtos, informe seus dados e prepare-se
+        para receber uma experiência cheia de sabor.
+      </p>
+
+      <a href="cardapio.html" class="voltar-cardapio">
+        ← Continuar comprando
+      </a>
+    </div>
+
+  </section>
+
+  <!-- CONTEÚDO DO CARRINHO -->
 
   <section class="carrinho">
-    <h2>🛒 Meu Carrinho</h2>
 
-    <ul id="lista-carrinho"></ul>
+    <div class="carrinho-conteudo">
 
-    <div id="total-carrinho">
-      <strong>Total: R$ 0,00</strong>
-    </div>
+      <div class="carrinho-produtos">
+        <h2>Seus produtos</h2>
 
-    <div id="dados-cliente">
-      <h3>Dados do Cliente</h3>
+        <ul id="lista-carrinho"></ul>
 
-      <div class="campo">
-        <label for="cliente-nome">Nome</label>
-        <input type="text" id="cliente-nome" />
+        <div id="total-carrinho">
+          <strong>Total: R$ 0,00</strong>
+        </div>
       </div>
 
-      <div class="campo">
-        <label for="cliente-sobrenome">Sobrenome</label>
-        <input type="text" id="cliente-sobrenome" />
+      <!-- DADOS DO CLIENTE -->
+
+      <div id="dados-cliente" class="dados-cliente-card">
+
+        <div class="dados-cliente-titulo">
+          <h3>Seus dados</h3>
+          <p>Precisamos dessas informações para identificar seu pedido.</p>
+        </div>
+
+        <div class="dados-cliente-campos">
+
+          <div class="campo">
+            <label for="cliente-nome">Nome</label>
+            <input
+              type="text"
+              id="cliente-nome"
+              placeholder="Digite seu nome"
+              autocomplete="given-name"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="cliente-sobrenome">Sobrenome</label>
+            <input
+              type="text"
+              id="cliente-sobrenome"
+              placeholder="Digite seu sobrenome"
+              autocomplete="family-name"
+            />
+          </div>
+
+        </div>
+
       </div>
+
     </div>
+
+    <!-- AÇÕES -->
 
     <div class="botoes-carrinho">
+
       <button id="finalizar" class="btn btn-primary">
         Finalizar Pedido
       </button>
@@ -65,14 +126,14 @@
       <button id="limpar-carrinho" class="btn btn-outline">
         Limpar Carrinho
       </button>
+
     </div>
 
   </section>
 
 </main>
 
-<!-- 🔔 TOAST PADRÃO (AGORA CONTROLADO PELO CSS) -->
-<div id="toast">
+<div id="toast" role="status">
   Produto adicionado ao carrinho!
 </div>
 

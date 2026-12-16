@@ -152,6 +152,95 @@ function showToast(msg = "Produto adicionado ao carrinho!") {
     animarCarrinho();
   }
 
+// ========================================
+// ATUALIZAR PREÇOS DOS DESTAQUES DA HOME
+// ========================================
+
+async function atualizarPrecosDestaques() {
+  const produtosDestaque = document.querySelectorAll(
+    ".showcase .card"
+  );
+
+  if (!produtosDestaque.length) return;
+
+  const nomesEquivalentes = {
+    "bolo de cenoura com chocolate":
+      "bolo de cenoura com cobertura de chocolate",
+
+    "torta de frango":
+      "torta de frango - individual",
+
+    "pão caseiro":
+      "pão caseiro"
+  };
+
+  try {
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbwZsYYhE2OFDYMjkTrrmRPo0iT6iPEkYj60P_VhEzWyMv55rujTGn0IxHFpuqbx5D1R/exec"
+    );
+
+    if (!response.ok) {
+      throw new Error("Erro ao consultar os preços.");
+    }
+
+    const produtos = await response.json();
+
+    produtosDestaque.forEach(card => {
+      const botao = card.querySelector(".btn-add");
+      const precoEl = card.querySelector(".card-meta");
+
+      const nomeProduto = botao?.getAttribute("data-produto");
+
+      if (!nomeProduto || !precoEl) return;
+
+      const nomeBusca = nomesEquivalentes[
+        nomeProduto.trim().toLowerCase()
+      ] || nomeProduto.trim().toLowerCase();
+
+      const produtoAPI = produtos.find(produto =>
+        produto.produto.trim().toLowerCase() === nomeBusca
+      );
+
+      if (!produtoAPI) {
+        console.warn("Produto não encontrado:", nomeProduto);
+        precoEl.textContent = "Preço indisponível";
+        botao.disabled = true;
+        return;
+      }
+
+      const preco = Number(produtoAPI.preco);
+
+      if (!Number.isFinite(preco)) {
+        precoEl.textContent = "Preço indisponível";
+        botao.disabled = true;
+        return;
+      }
+
+      precoEl.textContent = preco.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+      botao.setAttribute("data-preco", preco.toFixed(2));
+    });
+
+  } catch (error) {
+    console.error("Erro ao atualizar destaques:", error);
+
+    produtosDestaque.forEach(card => {
+      const precoEl = card.querySelector(".card-meta");
+      const botao = card.querySelector(".btn-add");
+
+      if (precoEl) precoEl.textContent = "Preço indisponível";
+      if (botao) botao.disabled = true;
+    });
+  }
+}
+
+atualizarPrecosDestaques();
+
+
+
   // Botões adicionar
   document.querySelectorAll(".btn-add").forEach(btn => {
     btn.addEventListener("click", () => {

@@ -1,166 +1,264 @@
+
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Valdino Bolos Caseiros</title>
 
-    <link rel="stylesheet" href="styles.css" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta
-      name="description"
-      content="Valdino Bolos Caseiros — sabor de tradição. Peça pelo WhatsApp!"
-    />
-  </head>
+  <title>Valdino Bolos Caseiros | Sabor de Tradição</title>
 
-  <body class="tema-home">
-    <!-- HEADER -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="brand">
-          <img
-            src="images/logo.png"
-            alt="Valdino Bolos Caseiros — logo"
-            class="logo"
-          />
-        </a>
+  <meta
+    name="description"
+    content="Valdino Bolos Caseiros. Bolos, tortas, brownies e pães preparados artesanalmente. Faça sua encomenda!"
+  >
 
-        <nav class="nav" id="nav">
-          <a href="index.html">Início</a>
-          <a href="cardapio.html">Cardápio</a>
-        </nav>
+  <meta name="theme-color" content="#315b1c">
 
-        <a href="carrinho.html" class="cart-icon" id="header-cart">
-          🛒 <span id="cart-count">0</span>
-        </a>
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-        <button
-          class="hamburger"
-          id="hamburger"
-          aria-label="Menu"
+<body class="tema-home">
+
+  <!-- CABEÇALHO -->
+  <header class="site-header">
+
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand" aria-label="Página inicial Valdino Bolos">
+        <img
+          src="images/logo.png"
+          alt="Valdino Bolos Caseiros"
+          class="logo"
         >
-          &#9776;
-        </button>
-      </div>
-    </header>
+      </a>
 
-    <!-- MAIN -->
-    <main>
-      <!-- HERO -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-text">
-            <h1>Valdino Bolos Caseiros</h1>
-            <p class="lead">Pedidos apenas por encomenda.</p>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+      </nav>
 
-            <div class="hero-cta">
-              <a class="btn btn-primary" id="hero-whats">
-                Peça pelo WhatsApp
-              </a>
+      <a
+        href="carrinho.html"
+        class="cart-icon"
+        id="header-cart"
+        aria-label="Abrir carrinho"
+      >
+        🛒 <span id="cart-count">0</span>
+      </a>
 
-              <a class="btn btn-outline" href="cardapio.html">
-                Ver Cardápio
-              </a>
-            </div>
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        &#9776;
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero">
+
+      <div class="container hero-inner">
+
+        <div class="hero-text">
+
+          <h1>Valdino Bolos Caseiros</h1>
+
+          <p class="lead">
+            O sabor da tradição, feito artesanalmente
+            para deixar seus momentos ainda mais especiais.
+            Pedidos apenas por encomenda.
+          </p>
+
+          <div class="hero-cta">
+
+            <button
+              class="btn btn-outline"
+              id="hero-whats"
+              type="button"
+            >
+              Peça pelo WhatsApp
+            </button>
+
+            <a
+              class="btn btn-outline"
+              href="cardapio.html"
+            >
+              Conheça nosso cardápio
+            </a>
+
           </div>
 
-          <div class="hero-image">
-            <img
-              src="images/placeholder-hero.jpg"
-              alt="Bolo caseiro delicioso"
-            />
-          </div>
         </div>
-      </section>
 
-      <!-- DESTAQUES -->
-      <section class="showcase container">
-        <h2>Nossos Destaques</h2>
+        <div class="hero-image">
 
-        <div class="grid grid-3">
-          <!-- PRODUTO 1 -->
-          <article class="card">
-            <img
-              src="images/Bolo-cenoura-cobertura.jpg"
-              alt="Bolo de Cenoura"
-            />
+          <img
+            src="images/placeholder-hero.jpg"
+            alt="Bolo caseiro preparado artesanalmente"
+          >
 
-            <div class="card-body">
-              <h3>Bolo de Cenoura com Cobertura de Chocolate</h3>
-              <div class="card-meta">R$ 40,00</div>
-
-              <button
-                class="btn btn-small btn-add"
-                data-produto="Bolo de Cenoura com Chocolate"
-                data-preco="40.00"
-              >
-                Adicionar ao Carrinho
-              </button>
-            </div>
-          </article>
-
-          <!-- PRODUTO 2 -->
-          <article class="card">
-            <img src="images/torta.jpg" alt="Torta de Frango" />
-
-            <div class="card-body">
-              <h3>Torta de Frango - Individual</h3>
-              <div class="card-meta">R$ 12,00</div>
-
-              <button
-                class="btn btn-small btn-add"
-                data-produto="Torta de Frango"
-                data-preco="12.00"
-              >
-                Adicionar ao Carrinho
-              </button>
-            </div>
-          </article>
-
-          <!-- PRODUTO 3 -->
-          <article class="card">
-            <img src="images/pão-caseiro.jpg" alt="Pão Caseiro" />
-
-            <div class="card-body">
-              <h3>Pão Caseiro - Tradicional</h3>
-              <div class="card-meta">R$ 18,00</div>
-
-              <button
-                class="btn btn-small btn-add"
-                data-produto="Pão Caseiro"
-                data-preco="18.00"
-              >
-                Adicionar ao Carrinho
-              </button>
-            </div>
-          </article>
         </div>
-      </section>
 
-      <!-- SOBRE -->
-      <section id="sobre" class="about container">
-        <h2>Um pouco sobre a Valdino Bolos Caseiros</h2>
-
-        <p>
-          Desde 2022 nós da Valdino Bolos Caseiros levamos tradição,
-          ingredientes de qualidade e aquele toque de família ao seu pedaço
-          de bolo. Produzido artesanalmente e com muito carinho.
-        </p>
-      </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>
-          © <span id="year"></span> Valdino Bolos Caseiros — Feito com carinho.
-        </p>
       </div>
-    </footer>
 
-    <!-- TOAST -->
-    <div id="toast"></div>
+    </section>
 
-    <script src="script.js"></script>
-  </body>
+    <!-- PRODUTOS EM DESTAQUE -->
+    <section class="showcase container">
+
+      <h2>Nossos destaques</h2>
+
+      <div class="grid grid-3">
+
+        <!-- PRODUTO 1 -->
+        <article class="card">
+
+          <img
+            src="images/Bolo-cenoura-cobertura.jpg"
+            alt="Bolo de cenoura com cobertura de chocolate"
+            loading="lazy"
+          >
+
+          <div class="card-body">
+
+            <h3>Bolo de Cenoura com Cobertura de Chocolate</h3>
+
+            <div class="card-meta">
+  <span class="preco-carregando">Carregando...</span>
+</div>
+
+            <button
+              class="btn btn-small btn-primary btn-add"
+              data-produto="Bolo de Cenoura com cobertura de Chocolate"
+              data-preco="40.00"
+              type="button"
+            >
+              Adicionar ao carrinho
+            </button>
+
+          </div>
+
+        </article>
+
+        <!-- PRODUTO 2 -->
+        <article class="card">
+
+          <img
+            src="images/torta.jpg"
+            alt="Torta de frango individual"
+            loading="lazy"
+          >
+
+          <div class="card-body">
+
+            <h3>Torta de Frango - Individual</h3>
+
+            <div class="card-meta">
+  <span class="preco-carregando">Carregando...</span>
+</div>
+
+            <button
+              class="btn btn-small btn-primary btn-add"
+              data-produto="Torta de Frango - Individual"
+              data-preco="12.00"
+              type="button"
+            >
+              Adicionar ao carrinho
+            </button>
+
+          </div>
+
+        </article>
+
+        <!-- PRODUTO 3 -->
+        <article class="card">
+
+          <img
+            src="images/pão-caseiro.jpg"
+            alt="Pão caseiro tradicional"
+            loading="lazy"
+          >
+
+          <div class="card-body">
+
+            <h3>Pão Caseiro - Tradicional</h3>
+
+            <div class="card-meta">
+  <span class="preco-carregando">Carregando...</span>
+</div>
+
+            <button
+              class="btn btn-small btn-primary btn-add"
+              data-produto="Pão Caseiro"
+              data-preco="18.00"
+              type="button"
+            >
+              Adicionar ao carrinho
+            </button>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="more-link">
+
+        <a href="cardapio.html" class="btn btn-outline">
+          Ver todos os produtos
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- SOBRE A EMPRESA -->
+    <section id="sobre" class="about container">
+
+      <h2>Um pouco sobre a Valdino Bolos Caseiros</h2>
+
+      <p>
+        Desde 2022, nós da Valdino Bolos Caseiros levamos tradição,
+        ingredientes de qualidade e aquele toque de família ao seu
+        pedaço de bolo. Tudo é produzido artesanalmente e com muito
+        carinho, para proporcionar momentos especiais através do sabor.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <p>
+        © <span id="year"></span> Valdino Bolos Caseiros.
+        Feito com carinho.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- NOTIFICAÇÕES -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+
 </html>
